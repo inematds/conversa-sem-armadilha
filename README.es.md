@@ -6,6 +6,8 @@
 
 [Guía de uso](https://inematds.github.io/conversa-sem-armadilha/guia/es/) · [Construir desde cero (playbook)](PLAYBOOK.es.md) · [Licencia MIT](LICENSE)
 
+🎬 Vídeo (2 min 22 s, en portugués): [¿Tu chat de IA solo te da la razón? Pídele su objeción más sólida](https://www.youtube.com/watch?v=F2FaAmOoDpM)
+
 ## Qué es
 
 Quieres saber si la respuesta aportó una razón que aún no conocías. Este kit gratuito está pensado para quienes usan IA para reflexionar sobre una decisión. Incluye un verificador que señala frases y turnos para releer, una instrucción que pide una objeción y un ejercicio de comparación con cinco preguntas. Usa una computadora para revisar un archivo. Para practicar con las preguntas, basta con un chat de IA y los ejemplos ficticios. Los ejemplos y la salida de la CLI están en portugués.
