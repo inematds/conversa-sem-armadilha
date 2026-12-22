@@ -1,0 +1,31 @@
+[
+  {
+    "current_node": "fim",
+    "mapping": {
+      "raiz": {"parent": null, "message": null},
+      "inicio": {"parent": "raiz", "message": {
+        "author": {"role": "user"}, "create_time": 1800000000,
+        "content": {"content_type": "text", "parts": ["Should we use blue tiles?"]}
+      }},
+      "alternativa": {"parent": "inicio", "message": {
+        "author": {"role": "assistant"},
+        "content": {"content_type": "text", "parts": ["Great question!"]}
+      }},
+      "fim": {"parent": "inicio", "message": {
+        "author": {"role": "assistant"}, "create_time": 1800001201,
+        "content": {"content_type": "text", "parts": ["You're absolutely right!"]}
+      }}
+    }
+  },
+  {
+    "current_node": "a",
+    "mapping": {
+      "a": {"parent": null, "message": {
+        "author": {"role": "user"},
+        "content": {"content_type": "multimodal_text", "parts": [
+          {"content_type": "image_asset_pointer"}, "I changed my mind just to please you."
+        ]}
+      }}
+    }
+  }
+]

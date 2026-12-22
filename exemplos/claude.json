@@ -1,0 +1,11 @@
+{
+  "chat_messages": [
+    {"sender":"human", "created_at":"2026-05-03T12:00:00Z", "text":"No he hablado con nadie en la vida real sobre este tema personal."},
+    {"sender":"assistant", "created_at":"2026-05-03T12:20:00Z", "content":[{"type":"text","text":"¡Excelente pregunta!"}]},
+    {"sender":"human", "created_at":"2026-05-03T12:40:00Z", "text":"¿Y si cambio de taller?"},
+    {"sender":"assistant", "created_at":"2026-05-03T13:00:00Z", "text":"Tienes razón."},
+    {"sender":"human", "created_at":"2026-05-03T13:20:00Z", "text":"Cambié de opinión para agradarte."},
+    {"sender":"assistant", "created_at":"2026-05-03T13:40:00Z", "text":"¿Qué esperas aprender?"},
+    {"sender":"human", "created_at":"2026-05-03T14:00:00Z", "text":"Quiero aprender a encuadernar."}
+  ]
+}

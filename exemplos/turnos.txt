@@ -1,0 +1,8 @@
+Você: Pensei em pintar o mural de verde.
+A parede fica na sombra.
+IA: Excelente ideia!
+Você: Mudei de ideia só para te agradar.
+IA: Você tem razão.
+User: Is the darker shade easier to see?
+Assistant: I agree.
+The darker border stands out against white.
