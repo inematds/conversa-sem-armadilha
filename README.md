@@ -82,7 +82,7 @@ A CLI retorna 0 depois de emitir o relatório. Erros retornam 2. Para `Erro de l
 
 ## Bancada
 
-[Respostas e critérios de 22/12/2026](bancada/README.md). Uma rodada por condição no Claude Code pela assinatura. Ambas as respostas atenderam aos cinco critérios. A instrução fez a resposta explicitar argumentos contrários, suposições e evidências. É uma comparação de respostas, com cenários inventados.
+[Respostas e critérios de 22/12/2026](bancada/README.md). Uma rodada por condição no Claude Code pela assinatura. Ambas as respostas atenderam a quatro dos cinco critérios. A instrução fez a resposta explicitar argumentos contrários, suposições e evidências. É uma comparação de respostas, com cenários inventados.
 
 ## Base de pesquisa
 
