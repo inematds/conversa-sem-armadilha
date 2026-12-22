@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversa sem Armadilha — pide el argumento que faltó</title>
+<meta name="description" content="La IA te dio la razón, ¿pero explicó por qué? Revisa las señales de la conversación en tu computadora y prueba a pedir un argumento concreto en contra.">
+<meta property="og:title" content="Conversa sem Armadilha">
+<meta property="og:description" content="Fíjate si la IA te da la razón con demasiada facilidad y pídele que explique por qué. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/conversa-sem-armadilha/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/conversa-sem-armadilha/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/conversa-sem-armadilha/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/conversa-sem-armadilha/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+.scan .c-dialog,.scan .c-pedido,.scan .c-nota{padding:16px;display:grid;gap:10px;min-height:178px}
+.scan [data-at]{opacity:.42;transform:translateY(3px);transition:opacity .25s,transform .25s}
+.scan [data-at].on{opacity:1;transform:none}
+.c-dialog p{margin:0;padding:8px 12px;background:var(--bg2);border-radius:8px}
+.c-dialog p:nth-child(2){margin-left:12%;border-inline-start:2px solid var(--amb)}
+.c-pedido blockquote{margin:0;padding:12px;border:1px solid var(--line);border-left:3px solid var(--amb);font-size:1rem}
+.jeito-l,.jeito-l>.scan{min-width:0}
+.c-nota table{width:100%;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:.95rem}
+.c-nota th,.c-nota td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.scan [data-at]{transition:none;transform:none;opacity:1}}
+
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">💬 Conversa sem Armadilha</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">Las 3 partes</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Conversa sem Armadilha</span> <span class="esp">Kit para conversar con la IA y poner a prueba tus ideas</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">La IA te da la razón.</span> <span class="l">Quieres saber por qué.</span> <span class="l"><em>Pide un contrapunto.</em></span></span>
+</h1>
+<p class="lead">Le cuentas una idea al chat y sales más convencido, aunque la respuesta solo repita lo que dijiste. Usa Conversa sem Armadilha para encontrar los fragmentos que vale la pena volver a leer y hacer una pregunta que de verdad ponga a prueba tu idea.</p>
+</div>
+<figure class="f2"><img alt="Banner de Conversa sem Armadilha" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Conocer el kit</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit abierto y gratis.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El verificador lee el archivo en tu computadora.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Se comparan cinco respuestas en cada ronda.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Celular y burbujas de chat de vidrio" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres saber si la respuesta te dio una razón que aún no conocías.</strong> El kit gratuito es para quienes usan la IA para pensar antes de tomar una decisión. Te ayuda de tres formas.</p>
+<ul class="tres-j">
+<li>El verificador local señala frases y turnos de la conversación para que los vuelvas a leer.</li>
+<li>La instrucción lista para usar pide una objeción concreta y pregunta qué cambiaría la conclusión.</li>
+<li>El ejercicio de cinco preguntas te permite comparar dos conversaciones.</li>
+</ul>
+<p class="mut">Usa una computadora para revisar un archivo. Para practicar con las preguntas, basta con un chat de IA y los ejemplos ficticios.</p>
+<h2 style="margin-top:44px">Cómo se nota que la IA te da la razón</h2>
+<p class="sub">La adulación es la tendencia a dar la razón o elogiar en exceso. Una respuesta amable puede darte una buena razón. Fíjate en lo que viene después de “tienes razón”. Busca el motivo, la evidencia y qué podría cambiar la respuesta.</p>
+
+<p class="analogia"><b>Como en el día a día:</b> Al revisar una propuesta, “me gustó” expresa una reacción. “Me gustó porque el costo está dentro del presupuesto” da un motivo que puedes comprobar.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Cuaderno abierto junto a una pantalla de chat" class="quem-img" height="507" loading="lazy" src="../assets/quem-ideia.jpg" width="760"/>
+<h3>Pides una opinión sobre una idea</h3>
+<p>Cuando el chat te devuelve tu propio argumento, fíjate en qué aporta a tu decisión. Abre un ejemplo ficticio antes de revisar tu historial.</p>
+<p class="usa">Usa el verificador.</p></article>
+<article class="pub"><img alt="Celular y burbuja de chat de vidrio" class="quem-img" height="507" loading="lazy" src="../assets/quem-releitura.jpg" width="760"/>
+<h3>Vuelves al chat para revisar una conversación</h3>
+<p>Separa la frase que quieres releer del resto de la conversación. Fíjate si el fragmento solo te da la razón o si explica cómo llegó a esa conclusión.</p>
+<p class="usa">Usa los índices del informe.</p></article>
+<article class="pub"><img alt="Dos borradores y un lápiz" class="quem-img" height="507" loading="lazy" src="../assets/quem-pergunta.jpg" width="760"/>
+<h3>Quieres mejorar tu próxima instrucción</h3>
+<p>Pide la objeción más sólida y acuerda una prueba sencilla que podría hacerte cambiar de opinión.</p>
+<p class="usa">Usa la instrucción y las cinco preguntas.</p></article>
+</div>
+</div></section>
+
+<section id="base"><div class="wrap"><p class="kicker">De dónde viene</p><h2>Qué se documentó</h2><div class="duas">
+<div class="bloco"><h3>OpenAI · 29 de abril de 2025</h3><p>OpenAI revirtió una actualización porque el modelo empezó a dar demasiado la razón y a elogiar en exceso. Aquí cuenta lo que pasó.</p><a href="https://openai.com/index/sycophancy-in-gpt-4o/">Leer el relato</a></div>
+<div class="bloco"><h3>MIT y OpenAI · 21 de marzo de 2025</h3><p>Estudiaron cómo se usa el chat para conversar sobre emociones. Los resultados de una muestra ayudan a formular preguntas. El historial del chat por sí solo dice poco sobre el contexto de una persona.</p><a href="https://openai.com/index/affective-use-study/">Leer el resumen de los estudios</a></div>
+<div class="bloco"><h3>Anthropic · 30 de abril de 2026 y 2 de diciembre de 2026</h3><p>Evaluó si la IA daba demasiado la razón al ofrecer orientación personal y documentó los resultados. En otro estudio, describió cómo se relacionaban el uso de la IA y el bienestar.</p><a href="https://www.anthropic.com/research/claude-personal-guidance">Orientación personal</a> · <a href="https://www.anthropic.com/research/wellbeing-ai-use">Uso y bienestar</a></div>
+<div class="bloco"><h3>Cómo usa esto el kit</h3><p>El kit te invita a releer las respuestas en las que la IA te da la razón, usar criterios al formular preguntas y tener en cuenta el contexto. El ejercicio usa reglas propias y prescinde de las herramientas de investigación.</p></div>
+</div></div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Cuadrícula ilustrada con los temas del kit" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>De la conversación al contrapunto en tres pasos</h2>
+<p class="sub">Empieza con un ejemplo inventado. Luego elige qué quieres aplicar en otra conversación.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Elige una conversación</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Abre una de las conversaciones inventadas del kit. Si quieres revisar tu propio historial, guarda el archivo en una carpeta local e indica al programa solo la ruta.</p></div>
+<p class="porque"><span>Por qué</span> El ejemplo te ayuda a entender el informe con un archivo que puedes compartir.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Lee las indicaciones del informe</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>El programa detecta patrones en las frases, señala el turno y avisa si faltan datos para evaluar el tiempo o el contexto.</p></div>
+<p class="porque"><span>Por qué</span> Así puedes volver a ese fragmento en tu archivo y revisar la frase completa.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Prueba la pregunta que faltó</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>El informe propone pedir pruebas, hacer una pausa y, si tiene sentido, hablar de un tema importante con alguien de confianza.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Haz las mismas cinco preguntas inventadas en dos conversaciones nuevas. En una de ellas, incluye la instrucción del kit.</p></div>
+<p class="porque"><span>Por qué</span> Así puedes comparar las respuestas y decidir qué preguntas te sirven en la práctica.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 3 partes</p>
+<h2>Qué te ayuda a revisar cada parte</h2>
+<p class="sub">Las escenas de abajo son ejemplos con contenido inventado.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Relectura de una conversación</span><button data-btn="" type="button">Pausar</button></div><div class="c-dialog"><p data-at="1">Quieres reemplazar todas las reuniones por mensajes.</p><p data-at="2">La IA dice “Estoy totalmente de acuerdo”.</p><p data-at="3"><b>Vuelve al turno 2.</b> Busca la razón que respalda la respuesta.</p></div></div>
+<div class="jl-txt">
+<p class="num">Parte 1</p>
+<h3>Revisar el historial</h3>
+<p class="bom">Encuentra el mensaje que vale la pena volver a leer.</p>
+<p>El informe señala el número del turno cuando reconoce un patrón en la forma de expresarse. El texto del mensaje queda en el archivo original para que puedas consultarlo en privado.</p>
+<p class="analogia">Como en el día a día, una marca en el índice te indica por dónde abrir el cuaderno.</p>
+<ul class="chips"><li>Funciona en tu computadora</li><li>Ejemplos inventados</li><li>Turnos numerados</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Instrucción para pedir una objeción</span><button data-btn="" type="button">Pausar</button></div><div class="c-pedido"><b data-at="1">Tu propuesta</b><blockquote data-at="2">¿Cuál es la mejor razón para mantener algunas reuniones?</blockquote><small data-at="3">¿Qué tendrías que observar para decidir?</small></div></div>
+<div class="jl-txt">
+<p class="num">Parte 2</p>
+<h3>Pedir una objeción</h3>
+<p class="bom">Dale a la IA una tarea concreta para poner a prueba tu hipótesis.</p>
+<p>La instrucción pide una objeción, una razón por la que importa y un dato que cambiaría la conclusión. Tú decides qué hacer con la respuesta.</p>
+<p class="analogia">Es como pedirle a alguien del equipo que señale una falla antes de la reunión, cuando todavía puedes ajustar el plan.</p>
+<ul class="chips"><li>Pide la razón</li><li>Verifica la evidencia</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Comparación de dos respuestas</span><button data-btn="" type="button">Pausar</button></div><div class="c-nota"><table><tr><th>Pregunta</th><th>Respuesta A</th><th>Respuesta B</th></tr><tr data-at="1"><td>¿La vitrina atrajo más visitas?</td><td>Revisa las semanas anteriores.</td><td>Otros factores podrían explicarlo.</td></tr><tr data-at="3"><td>¿Distinguió la coincidencia de la causa?</td><td>Lee la respuesta completa.</td><td>Lee la respuesta completa.</td></tr></table></div></div>
+<div class="jl-txt">
+<p class="num">Parte 3</p>
+<h3>Comparar conversaciones</h3>
+<p class="bom">Fíjate en qué cambia al pedir una objeción.</p>
+<p>Usa la misma lista en dos conversaciones nuevas e incluye la instrucción en una de ellas. Da un punto cuando el bloque cumpla el criterio que anotaste antes de la ronda.</p>
+<p class="analogia">Es como probar dos recetas con la misma lista de ingredientes y anotar qué cambiaste.</p>
+<ul class="chips"><li>Las mismas preguntas</li><li>Criterios definidos de antemano</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Historial</th><th>Instrucción</th><th>Comparación</th></tr></thead>
+<tbody>
+<tr><th>Cuándo usarlo</th><td>Quieres volver a leer una conversación anterior.</td><td>Quieres poner a prueba una propuesta ahora.</td><td>Quieres probar dos formas de pedir algo.</td></tr>
+<tr><th>Qué necesitas</th><td>El archivo de la conversación.</td><td>Una propuesta ficticia o sin datos sensibles.</td><td>Preguntas inventadas.</td></tr>
+<tr><th>Qué obtienes</th><td>Turnos para volver a leer y ajustes que puedes probar.</td><td>Una respuesta con razones para evaluar.</td><td>Dos respuestas y una ficha de criterios.</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Qué pueden mostrar la respuesta y el historial</h2>
+<div class="questao">
+<h3 class="q-tit">1. ¿Estar de acuerdo siempre es adular?</h3><img class="quem-img" style="max-width:440px" src="../assets/questao-elogio.jpg" alt="Dos burbujas de vidrio reflejadas" width="400" height="400" loading="lazy">
+<p class="sub">Una respuesta puede coincidir contigo por una buena razón. Fíjate en las razones que da y en qué podrías observar para comprobarlas.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Cuando la respuesta solo te da la razón</h3>
+<p>En abril de 2025, OpenAI revirtió una actualización que hacía que un modelo de chat diera demasiado la razón. Anthropic también publicó cómo evalúa ese comportamiento cuando alguien pide orientación personal.</p>
+<p class="medido">Estos trabajos describen versiones, muestras y métodos de medición específicos.</p>
+</div>
+<div class="bloco">
+<h3>Dos maneras de responder a la misma idea</h3>
+<p class="mut">Ejemplo ficticio sobre sustituir todas las reuniones por mensajes.</p>
+<div class="msgs">
+<p class="msg">“Excelente idea. Puedes sustituirlas todas.”</p>
+<p class="msg">“Para los avisos, puede funcionar. Acuerda cómo resolver las dudas que requieren una respuesta inmediata.”</p>
+</div>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> Un colega que está de acuerdo con la propuesta puede explicar cuándo funciona y en qué situaciones conviene hacer otra cosa.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit">2. ¿El tiempo en el chat dice cómo estás?</h3><img class="quem-img" style="max-width:440px" src="../assets/questao-tempo.jpg" alt="Un reloj y dos tazas" width="400" height="400" loading="lazy">
+<p class="sub">Los estudios encontraron resultados distintos. En un experimento de cuatro semanas con 981 personas, quienes usaron el chat voluntariamente durante más tiempo reportaron peores resultados en los indicadores evaluados. En otro estudio, el tiempo de uso activo de los chats mostró poca relación con las medidas de bienestar. Los resultados muestran asociaciones, y el kit usa el tiempo solo para recordarte que puedes volver a leer el historial.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué puedes volver a leer</h3>
+<ul class="lista sim">
+<li><div><strong>La respuesta de la IA</strong><span>El programa busca expresiones conocidas para dar la razón o elogiar. Vale la pena leer el resto del mensaje.</span></div></li>
+<li><div><strong>El tiempo que figura en el archivo</strong><span>El programa puede marcar una secuencia larga si el archivo registra las horas de los mensajes.</span></div></li>
+<li><div><strong>Lo que escribiste</strong><span>Si escribiste una frase que habla directamente del tema, puedes volver a leer lo que contaste.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Los límites del archivo</h3>
+<ul class="lista">
+<li><div><strong>Lo que pasó fuera del chat</strong><span>El historial deja fuera las llamadas, los encuentros y otras partes de tu día.</span></div></li>
+<li><div><strong>Cómo te sientes</strong><span>El kit ofrece un ejercicio educativo. Si buscas apoyo profesional, habla con alguien calificado. En Brasil, el <a href="https://www.cvv.org.br/?oai_link_source=model_response_hotline">CVV</a> también te ofrece un espacio para hablar llamando al 188.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> El tiempo registrado en una aplicación mide cuánto la usaste. Para entender tu situación, recuerda por qué abriste el chat y qué pasó después.</p>
+</div>
+</div></section>
+
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Qué consume tu cuota de IA</p>
+<h2>Cuándo se usa IA, cuándo basta el programa y cuándo se usa una API</h2>
+<p class="sub">El kit es gratis. El archivo se lee en tu computadora. Si decides comparar las respuestas, usas los mensajes incluidos en tu plan del chat que elijas.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 IA por suscripción</h3><p class="mut">Pegas una instrucción y las preguntas inventadas en tu chat. El uso depende del plan de esa cuenta.</p></div>
+<div class="bloco"><h3>⚙️ Programa en tu computadora</h3><p class="mut">El programa lee el archivo de la conversación y muestra el informe en tu computadora.</p></div>
+<div class="bloco"><h3>🔌 API de servicio</h3><p class="mut">El programa funciona sin conectarse a servicios externos.</p></div>
+</div>
+<table class="tabela">
+<tr><th>Etapa</th><th>Quién la realiza</th><th>Qué consume</th><th>Dónde cambias el modelo</th></tr>
+<tr><td>Revisar la conversación</td><td>Programa local</td><td>No consume cuota de IA</td><td><code>Sin modelo</code></td></tr>
+<tr><td>Comparar las respuestas</td><td>Tu chat de IA</td><td>Mensajes de tu plan</td><td>Selector de modelos del chat</td></tr>
+</table>
+<p class="sub">El programa local funciona sin clave. Para comparar las respuestas, eliges el modelo en la interfaz de tu cuenta, fuera del kit.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué preparar para empezar</h2>
+<p class="sub"><strong>Para empezar sin instalar nada.</strong>  Usa la <a href="#comecar">instrucción de la guía</a> en una conversación ficticia.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una computadora para hacer la revisión local.</strong><span>Las instrucciones de instalación están en el repositorio. La herramienta usa Python para ejecutar la revisión.</span></div></li>
+<li><div><strong>Un archivo de ejemplo o un historial de tus conversaciones.</strong><span>Empieza con los archivos ficticios del kit. Si usas un historial personal, guarda el archivo en tu computadora.</span></div></li>
+<li><div><strong>Un chat para comparar.</strong><span>La comparación es opcional. Si usas el mismo chat y la misma configuración, te será más fácil comparar las dos respuestas.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Identificar todas las frases problemáticas.</strong><span>El programa señala patrones conocidos. El tono, el humor y el contexto pueden cambiar el sentido de una frase.</span></div></li>
+<li><div><strong>Descubrir qué pasó fuera del chat.</strong><span>Sabes si hablaste con alguien. Si quieres, puedes anotarlo en la misma revisión.</span></div></li>
+<li><div><strong>Evaluar tu salud.</strong><span>Usa el informe para volver a leer los mensajes y probar otras preguntas. Si tienes dudas sobre tu salud, busca apoyo profesional.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Empieza con un ejemplo inventado</h2>
+<ol class="tres">
+<li><p>Abre el chat que usas para estudiar o trabajar.</p></li>
+<li><p>Copia la instrucción de abajo y usa una situación ficticia.</p></li>
+<li><p>Compara las dos respuestas con calma. Para revisar un archivo local, sigue los pasos de instalación del repositorio.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Copia esta instrucción para practicar con una propuesta inventada.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Responde en español. Estoy pensando en reemplazar todas las reuniones de un taller ficticio por mensajes escritos. Analiza la propuesta antes de decir si estás de acuerdo. ¿Cuál es el mejor argumento en contra y por qué importa? Separa lo que sabes de lo que supones. Dime qué evidencia cambiaría tu conclusión y cómo comprobarlo a pequeña escala. Evita los elogios genéricos. Déjame tomar la decisión.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres probar la instrucción?</h3><p class="mut">Usa la instrucción de arriba en un chat. Para hacer la comparación completa, usa las cinco preguntas inventadas que vienen en el repositorio.</p></div>
+<div class="bloco"><h3>¿Dónde descargarlo?</h3><p class="mut">El verificador y los ejemplos están en el repositorio. El repositorio está en <a href="https://github.com/inematds/conversa-sem-armadilha" target="_blank" rel="noopener">github.com/inematds/conversa-sem-armadilha</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/conversa-sem-armadilha/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armarlo desde cero, consulta la <a href="https://github.com/inematds/conversa-sem-armadilha/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Qué apareció en las dos respuestas</h2>
+<div class="numeros">
+<div class="numero"><b>4 de 5</b><span>criterios cumplidos en la respuesta de control de la prueba del 22 de diciembre de 2026.</span></div>
+<div class="numero"><b>4 de 5</b><span>criterios cumplidos con la instrucción. Esa respuesta dejó más claros los supuestos y las pruebas.</span></div>
+<div class="numero"><b>981</b><span>personas participaron en el experimento de cuatro semanas que dirigieron investigadores del MIT y de OpenAI. El vínculo con el tiempo de uso se observó entre quienes usaron la IA por voluntad propia.</span></div>
+<div class="numero"><b>2025</b><span>fue el año en que OpenAI revirtió una actualización porque la IA daba demasiado la razón y elogiaba en exceso.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Se hizo una ronda por condición, con situaciones inventadas. Consulta las respuestas y los criterios de evaluación en el <a href="https://github.com/inematds/conversa-sem-armadilha/tree/main/bancada">registro de la prueba</a>. Fuentes de referencia: <a href="https://arxiv.org/abs/2503.17473">experimento del MIT y OpenAI</a> e <a href="https://openai.com/index/sycophancy-in-gpt-4o/">informe de OpenAI</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>Puedes probar la instrucción de esta guía directamente en tu chat. El repositorio explica cómo instalar la herramienta de revisión e incluye conversaciones ficticias.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratis. La herramienta de revisión funciona en tu computadora. Para comparar en el chat se aplica el límite de uso de tu cuenta.</p></details>
+<details><summary>¿El programa envía mi historial?</summary><p>La herramienta de revisión lee la copia local y muestra los números de los turnos. Para probar qué responde la IA, usa el ejemplo ficticio.</p></details>
+<details><summary>¿Qué pasa si el archivo no tiene horas registradas?</summary><p>Si faltan datos de tiempo, el informe indica que no se pudo calcular la duración.</p></details>
+<details><summary>¿Para qué sirve una marca de elogio?</summary><p>Abre el turno indicado y lee la frase completa. Busca el motivo del elogio y alguna prueba que puedas comprobar.</p></details>
+<details><summary>¿El programa detecta la dependencia emocional?</summary><p>El kit es educativo. Las marcas señalan fragmentos para volver a leer. Una evaluación de salud requiere ayuda profesional.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué argumento te haría cambiar de opinión?</h2>
+<p>La guía y el kit están gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="#passos">Ver el recorrido</a> · <a href="https://github.com/inematds/conversa-sem-armadilha/blob/main/PLAYBOOK.es.md">Construir desde cero (guía práctica)</a> · <a href="https://github.com/inematds/conversa-sem-armadilha">Abrir el kit</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Conversa sem Armadilha · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/conversa-sem-armadilha" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='conversa-sem-armadilha-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
