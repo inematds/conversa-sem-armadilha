@@ -8,6 +8,8 @@
 
 🎬 Vídeo (2 min 22 s): [Seu chat de IA só concorda com você? Peça a melhor objeção](https://www.youtube.com/watch?v=F2FaAmOoDpM)
 
+🎬 Vídeo curto (47 s): [A IA concordou com você. E o motivo?](https://www.youtube.com/watch?v=UFDDeXK0W38)
+
 ## O que é
 
 Você quer ver se a resposta trouxe uma razão que você ainda não conhecia. O kit gratuito é para quem usa IA para pensar em uma decisão. Ele traz um conferidor que aponta frases e turnos para reler, uma instrução que pede uma objeção e um exercício de comparação com cinco perguntas. Use um computador para conferir um arquivo. Para praticar as perguntas, basta um chat de IA e os exemplos fictícios.

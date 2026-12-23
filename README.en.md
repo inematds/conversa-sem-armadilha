@@ -8,6 +8,8 @@
 
 🎬 Video (2 min 22 s, in Portuguese): [Does your AI chat just agree with you? Ask for its strongest objection](https://www.youtube.com/watch?v=F2FaAmOoDpM)
 
+🎬 Short video (47 s, in Portuguese): [The AI agreed with you. But what was the reason?](https://www.youtube.com/watch?v=UFDDeXK0W38)
+
 ## What it is
 
 You want to see whether the answer gave you a reason you hadn’t considered before. This free kit is for anyone who uses AI to think through a decision. It includes a checker that flags phrases and turns to reread, a prompt that asks for a counterargument, and a comparison exercise with five questions. Use a computer to check a file. To practice with the questions, all you need is an AI chat and the fictional examples. The examples, comparison instructions, questions and CLI output are in Portuguese.
