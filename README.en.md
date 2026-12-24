@@ -20,6 +20,24 @@ You want to see whether the answer gave you a reason you hadn’t considered bef
 - **Playbook** — use the [manual](PLAYBOOK.en.md) to build the kit and run the examples in an empty folder.
 - **Kit** — the checker, three fictional conversations, the prompt, five questions, and the tests in this repository.
 
+## What’s in the kit
+
+This kit helps you spot when AI is just echoing your opinion and learn to ask for reasons and objections before you decide. Here’s what you get:
+
+**The main parts**
+
+- **[Local conversation checker](conferir.py)**: reads a conversation saved on your computer and flags turns with empty praise or agreement without a reason.
+- **[Ready-to-use prompt](kit/instrucao.txt)**: asks the AI for its strongest objection, to separate facts from assumptions, and to say what would change the conclusion.
+- **[Five practice questions](kit/perguntas.txt)**: gives you made-up scenarios to paste into two new conversations, using the prompt in just one of them.
+- **[Comparison worksheet (in Portuguese)](kit/avaliacao.md)**: shows you how to compare the two answers, with one criterion per question for scoring it as 1 or 0.
+
+**What else is included**
+
+- **[Three sample conversations](exemplos/)**: give you made-up conversations in the three supported formats so you can test the local checker with plain text, ChatGPT, and Claude exports.
+- **[Completed comparison](bancada/)**: shows one test where both answers earned the same score, but the answer with the prompt spelled out its assumptions and how to test them more clearly.
+- **[Setup guide](PLAYBOOK.en.md)**: walks you through setting up the kit in an empty folder and shows what to expect at each step.
+- **[Tests for the local checker](test_conferir.py)**: verify that the program reads the supported formats, applies the rules in three languages, and keeps the conversation text out of the report.
+
 ## Installation
 
 On a computer with Git and Python 3.9 or later, run the following commands.

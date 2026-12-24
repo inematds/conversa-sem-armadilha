@@ -20,6 +20,24 @@ Quieres saber si la respuesta aportó una razón que aún no conocías. Este kit
 - **Playbook:** el [manual](PLAYBOOK.es.md) te guía para armar el kit y ejecutar los ejemplos en una carpeta vacía.
 - **Kit:** el verificador, tres conversaciones ficticias, la instrucción, cinco preguntas y las pruebas de este repositorio.
 
+## Qué incluye el kit
+
+Este kit te ayuda a darte cuenta de cuándo la IA se limita a darte la razón y a aprender a pedir razones y contrapuntos antes de tomar una decisión. Para eso, recibes lo siguiente:
+
+**Las partes principales**
+
+- **[Verificador local de conversaciones](conferir.py)**: lee una conversación guardada en tu computadora y señala los turnos (cada intervención) con elogios vacíos o frases que te dan la razón sin explicar por qué.
+- **[Instrucción lista para usar en el chat](kit/instrucao.txt)**: le pide a la IA que plantee la objeción más sólida, separe los hechos de las suposiciones y pregunte qué cambiaría la conclusión.
+- **[Ejercicio de cinco preguntas](kit/perguntas.txt)**: incluye situaciones inventadas para que las pegues en dos conversaciones nuevas, una con la instrucción y otra sin ella.
+- **[Ficha de comparación (en portugués)](kit/avaliacao.md)**: te muestra cómo comparar las dos respuestas, con un criterio por pregunta para marcar 1 o 0.
+
+**Qué más incluye**
+
+- **[Tres conversaciones de ejemplo](exemplos/)**: muestran los formatos que admite el verificador: texto sin formato, ChatGPT y Claude. Son inventadas y sirven para probar el verificador.
+- **[Ejemplo de comparación](bancada/)**: muestra el resultado de una sola prueba. Ambas respuestas obtuvieron la misma puntuación, aunque la respuesta con la instrucción explicó con más claridad las suposiciones y cómo ponerlas a prueba.
+- **[Manual de montaje](PLAYBOOK.es.md)**: te enseña a montar el kit en una carpeta vacía, paso a paso, e indica qué resultado esperar en cada etapa.
+- **[Pruebas del verificador](test_conferir.py)**: comprueban que el programa lee los formatos, aplica las reglas en tres idiomas y mantiene el texto de la conversación en el archivo original.
+
 ## Instalación técnica
 
 En una computadora con Git y Python 3.9 o una versión posterior:

@@ -20,6 +20,24 @@ Você quer ver se a resposta trouxe uma razão que você ainda não conhecia. O 
 - **Playbook:** o [manual](PLAYBOOK.md) monta o kit e roda os exemplos numa pasta vazia.
 - **Kit:** o conferidor, três conversas fictícias, a instrução, cinco perguntas e os testes deste repositório.
 
+## O que vem no kit
+
+Este kit serve para você perceber quando a IA só devolve a sua opinião e aprender a pedir razões e contrapontos antes de decidir. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Conferidor de conversas](conferir.py)**: lê uma conversa salva no computador e aponta os turnos (cada fala) com elogio vazio ou concordância sem argumento.
+- **[Instrução pronta para o chat](kit/instrucao.txt)**: pede à IA o melhor argumento contrário, separa fatos de suposições e pergunta o que mudaria a conclusão.
+- **[Cinco perguntas de treino](kit/perguntas.txt)**: traz situações inventadas para você colar em duas conversas novas, uma com a instrução e outra sem.
+- **[Ficha de comparação](kit/avaliacao.md)**: mostra como comparar as duas respostas, com um critério por pergunta para marcar 1 ou 0.
+
+**O que vem junto**
+
+- **[Três conversas de exemplo](exemplos/)**: mostram os formatos aceitos: texto simples, ChatGPT e Claude. São inventadas e servem para testar o conferidor.
+- **[Comparação já feita](bancada/)**: traz um teste único. A pontuação foi igual, mas a resposta com a instrução deixou as suposições e os testes mais explícitos.
+- **[Manual de montagem](PLAYBOOK.md)**: ensina a montar o kit em uma pasta vazia, passo a passo, com o resultado esperado de cada etapa.
+- **[Testes do conferidor](test_conferir.py)**: conferem se o programa lê os formatos, aplica as regras em três idiomas e não mostra o texto da conversa.
+
 ## Instalação técnica
 
 Em um computador com Git e Python 3.9 ou mais recente:
