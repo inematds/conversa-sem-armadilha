@@ -20,6 +20,13 @@ Quieres saber si la respuesta aportó una razón que aún no conocías. Este kit
 - **Playbook:** el [manual](PLAYBOOK.es.md) te guía para armar el kit y ejecutar los ejemplos en una carpeta vacía.
 - **Kit:** el verificador, tres conversaciones ficticias, la instrucción, cinco preguntas y las pruebas de este repositorio.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. El verificador se ejecuta en tu computadora y no cobra nada. Solo la práctica en el chat, que es opcional, usa la cuenta de IA que ya tienes y gasta el límite de tu plan. El kit no cobra por uso. Para suscribirte a un chat, consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Responde las cinco preguntas ficticias en dos conversaciones nuevas, una con la instrucción del kit y otra sin ella. Es opcional y gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** El verificador en Python lee la conversación guardada y muestra en la terminal los turnos para que los vuelvas a leer. No usa IA, internet, cuenta ni clave.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a darte cuenta de cuándo la IA se limita a darte la razón y a aprender a pedir razones y contrapuntos antes de tomar una decisión. Para eso, recibes lo siguiente:

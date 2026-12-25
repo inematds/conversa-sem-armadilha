@@ -20,6 +20,13 @@ You want to see whether the answer gave you a reason you hadn’t considered bef
 - **Playbook** — use the [manual](PLAYBOOK.en.md) to build the kit and run the examples in an empty folder.
 - **Kit** — the checker, three fictional conversations, the prompt, five questions, and the tests in this repository.
 
+## How much it costs
+
+The guide and the kit are free. The checker runs on your computer and costs nothing. Only the chat practice, which is optional, uses the AI account you already have and counts against your plan's limit. The kit doesn't charge for usage. To subscribe to a chat, check the price on the official website.
+
+- **🧠 AI:** Answers the five made-up questions in two new conversations, one with the kit's prompt and one without. It's optional and counts against your plan's limit.
+- **⚙️ Software, no AI:** The Python checker reads the saved conversation and shows the turns to reread in the terminal. It doesn't use AI, the internet, an account, or a key.
+
 ## What’s in the kit
 
 This kit helps you spot when AI is just echoing your opinion and learn to ask for reasons and objections before you decide. Here’s what you get:

@@ -20,6 +20,13 @@ Você quer ver se a resposta trouxe uma razão que você ainda não conhecia. O 
 - **Playbook:** o [manual](PLAYBOOK.md) monta o kit e roda os exemplos numa pasta vazia.
 - **Kit:** o conferidor, três conversas fictícias, a instrução, cinco perguntas e os testes deste repositório.
 
+## Quanto custa
+
+O guia e o kit são gratuitos. O conferidor roda no seu computador e não cobra nada. Só a prática no chat, que é opcional, usa a conta de IA que você já tem e gasta o limite do seu plano. O kit não faz cobrança por uso. Para assinar um chat, confira o preço no site oficial.
+
+- **🧠 IA:** Responde às cinco perguntas inventadas em duas conversas novas, uma com a instrução do kit e outra sem. É opcional e gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O conferidor em Python lê a conversa salva e mostra no terminal os turnos para reler. Não usa IA, internet, conta nem chave.
+
 ## O que vem no kit
 
 Este kit serve para você perceber quando a IA só devolve a sua opinião e aprender a pedir razões e contrapontos antes de decidir. Para isso, você recebe:
